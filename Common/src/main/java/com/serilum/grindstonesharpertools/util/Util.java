@@ -7,7 +7,9 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class Util {
 	public static void updateName(ItemStack itemstack, int uses) {
@@ -18,7 +20,7 @@ public class Util {
 		String prefix = ConfigHandler.nameUsesPrefix;
 		Component hoverName = itemstack.getHoverName();
 		String name = hoverName.getString();
-		List<Component> flatList = hoverName.toFlatList();
+		List<Component> flatList = getFlatList(hoverName);
 
 		flatList.removeIf(component -> component.toString().contains(prefix));
 		if (uses > 0) {
@@ -42,5 +44,19 @@ public class Util {
 				itemstack.remove(DataComponents.CUSTOM_NAME);
 			}
 		}
+	}
+
+	public static List<Component> getFlatList(Component component) {
+		List<Component> flatList = new ArrayList<>();
+
+		component.visitUnbounded((style, contents) -> {
+			if (!contents.isEmpty()) {
+				flatList.add(Component.literal(contents).withStyle(style));
+			}
+
+			return Optional.empty();
+		}, Style.EMPTY);
+
+		return flatList;
 	}
 }

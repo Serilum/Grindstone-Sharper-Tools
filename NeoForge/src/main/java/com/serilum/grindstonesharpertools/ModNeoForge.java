@@ -1,7 +1,7 @@
 package com.serilum.grindstonesharpertools;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.grindstonesharpertools.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.grindstonesharpertools.neoforge.events.NeoForgeGrindEvent;
 import com.serilum.grindstonesharpertools.util.Reference;

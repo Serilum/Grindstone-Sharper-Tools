@@ -1,7 +1,7 @@
 package com.serilum.grindstonesharpertools.events;
 
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.services.Services;
 import com.serilum.grindstonesharpertools.config.ConfigHandler;
 import com.serilum.grindstonesharpertools.util.Util;
 import net.minecraft.ChatFormatting;
