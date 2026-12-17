@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="grindstonesharpertools"
-version="4.3"
+version="4.4"
 displayName="Grindstone Sharper Tools"
 displayURL="https://serilum.com/mod/grindstone-sharper-tools"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.grindstonesharpertools]]
     modId="collective"
     mandatory=true
-    versionRange="[8.92,)"
+    versionRange="[9.2,)"
     ordering="NONE"
     side="BOTH"
 

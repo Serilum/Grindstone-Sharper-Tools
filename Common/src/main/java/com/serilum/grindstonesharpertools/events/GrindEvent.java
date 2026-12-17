@@ -1,7 +1,6 @@
 package com.serilum.grindstonesharpertools.events;
 
 import com.serilum.collective.functions.MessageFunctions;
-import com.serilum.collective.services.Services;
 import com.serilum.grindstonesharpertools.config.ConfigHandler;
 import com.serilum.grindstonesharpertools.util.Util;
 import net.minecraft.ChatFormatting;
@@ -20,13 +19,13 @@ import net.minecraft.world.level.block.GrindstoneBlock;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class GrindEvent {
-	public static float onDamage(Level world, Entity entity, DamageSource damageSource, float damageAmount) {
+	public static float onDamage(Level level, Entity entity, DamageSource damageSource, float damageAmount) {
 		Entity source = damageSource.getEntity();
 		if (source == null) {
 			return damageAmount;
 		}
 
-		if (world.isClientSide()) {
+		if (level.isClientSide()) {
 			return damageAmount;
 		}
 
@@ -34,9 +33,13 @@ public class GrindEvent {
 			return damageAmount;
 		}
 
+		if (!Util.isMeleeAttack(damageSource)) {
+			return damageAmount;
+		}
+
 		ItemStack hand = player.getMainHandItem();
 
-		if (Services.TOOLFUNCTIONS.isTool(hand) || Services.TOOLFUNCTIONS.isSword(hand)) {
+		if (Util.isSharpenable(hand)) {
 			CustomData customData = hand.get(DataComponents.CUSTOM_DATA);
 			if (customData != null) {
 				CompoundTag nbtc = customData.copyTag();
@@ -76,16 +79,16 @@ public class GrindEvent {
 		return damageAmount;
 	}
 
-	public static boolean onClick(Level world, Player player, InteractionHand hand, BlockPos pos, BlockHitResult hitVec) {
-		if (world.isClientSide() || !hand.equals(InteractionHand.MAIN_HAND)) {
+	public static boolean onClick(Level level, Player player, InteractionHand hand, BlockPos pos, BlockHitResult hitVec) {
+		if (level.isClientSide() || !hand.equals(InteractionHand.MAIN_HAND)) {
 			return true;
 		}
 
-		Block block = world.getBlockState(pos).getBlock();
+		Block block = level.getBlockState(pos).getBlock();
 		if (block instanceof GrindstoneBlock) {
 			if (player.isCrouching()) {
 				ItemStack itemstack = player.getItemInHand(hand);
-				if (Services.TOOLFUNCTIONS.isTool(itemstack) || Services.TOOLFUNCTIONS.isSword(itemstack)) {
+				if (Util.isSharpenable(itemstack)) {
 					CompoundTag nbtc = new CompoundTag();
 
 					CustomData customData = itemstack.get(DataComponents.CUSTOM_DATA);
